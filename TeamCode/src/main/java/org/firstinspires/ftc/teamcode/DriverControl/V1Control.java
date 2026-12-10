@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.DriverControl;
 
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.Subsystems.Drivetrain;
@@ -14,10 +16,10 @@ public class V1Control extends OpMode {
     Drivetrain drivetrain;
     Intake intake;
     Extake extake;
-    boolean runTransfer = false;
 
     @Override
     public void init() { // called once when INIT is pressed
+        telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
         drivetrain = new Drivetrain(hardwareMap);
         intake = new Intake(hardwareMap);
         extake = new Extake(hardwareMap);
@@ -29,6 +31,8 @@ public class V1Control extends OpMode {
     public void start() {} // called once after ▶ is pressed
 
     public void loop() { // loops after ▶ is pressed
+        telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
+
         telemetry.addData("Status", "Started");
 
         double leftJoyX = gamepad1.left_stick_x; // strafe
@@ -44,6 +48,6 @@ public class V1Control extends OpMode {
         drivetrain.mecanumDriveSimple(leftJoyY * .75, leftJoyX * .75, rightJoyX * .75);
         intake.Stage1(leftTrigger);
         intake.transfer.setPower(rightTrigger);
-        extake.setPower(.45);
+        extake.setPower(.55);
     }
 }

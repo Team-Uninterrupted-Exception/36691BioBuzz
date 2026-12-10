@@ -1,11 +1,11 @@
-package org.firstinspires.ftc.teamcode.DriverControl;
+package org.firstinspires.ftc.teamcode.Tests;
 
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-
 import org.firstinspires.ftc.teamcode.Subsystems.Drivetrain;
-@TeleOp
-public class TestDirection extends OpMode {
+
+@Autonomous
+public class DrivetrainDirection extends OpMode {
     Drivetrain drivetrain;
     @Override
     public void init() {

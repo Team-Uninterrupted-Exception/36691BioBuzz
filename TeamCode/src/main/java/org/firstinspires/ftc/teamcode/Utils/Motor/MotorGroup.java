@@ -14,13 +14,11 @@ public class MotorGroup {
     /**
      * Creates a motor group with the leader and follower motors that preform the same action as the
      * leader<br>
-     * <b>NOTE:</b> only use motor groups with a six-wheel drivetrain. Using it with mecanum would
-     * get rid of the whole point of mecanum: strafing
      *
      * @author Will (v1 and v3) and Gavin (v2)
      * @version 3
      * @param leader The 1st motor in the motor group we set this one
-     * @param follower This is the 2nd motor in the group and it follows the actions of the leader
+     * @param follower This is the 2nd motor in the group, and it follows the actions of the leader
      */
     public MotorGroup(
             DcMotorEx leader,

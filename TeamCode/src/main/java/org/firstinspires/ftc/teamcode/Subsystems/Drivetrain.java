@@ -1,15 +1,16 @@
 package org.firstinspires.ftc.teamcode.Subsystems;
 
+import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.Utils.Motor.MotorGroup;
 
 public class Drivetrain {
     public DcMotorEx frontLeft, backLeft, frontRight, backRight;
-    public MotorGroup leftSide, rightSide;
-    public Imu imu;
+    public GoBildaPinpointDriver pinpoint;
     public Drivetrain(HardwareMap hMap) {
         // We are defining the motors here:
         // Left side of the robot
@@ -22,9 +23,10 @@ public class Drivetrain {
         frontRight = hMap.get(DcMotorEx.class, "frontRight");
         backRight = hMap.get(DcMotorEx.class, "backRight");
 
+        pinpoint = hMap.get(GoBildaPinpointDriver.class, "pinpoint");
    }
     public void mecanumDrive(double x, double y, double turn) {
-        double robotHeading = imu.getRobotHeading();
+        double robotHeading = pinpoint.getHeading(AngleUnit.RADIANS);
 
         //Rotate the movement direction counter to the bot's rotation
         double driveRotation = (x) * Math.sin(-robotHeading) + (y) * Math.cos(-robotHeading);
